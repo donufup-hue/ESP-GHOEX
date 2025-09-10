@@ -1,0 +1,43 @@
+local function applyEffects(character, player)
+    -- Avoid duplicates
+    if character:FindFirstChild("Highlight") then return end
+    if character:FindFirstChild("NameTag") then return end
+
+    -- Create Highlight Effect
+    local highlight = Instance.new("Highlight")
+    highlight.Parent = character
+    highlight.FillColor = Color3.fromRGB(55892, 0, 85789) -- Blue color
+    highlight.OutlineColor = Color3.fromRGB(255, 255, 255) -- White outline
+
+    -- Create BillboardGui for Nametag
+    local billboard = Instance.new("BillboardGui")
+    billboard.Name = "NameTag"
+    billboard.Parent = character
+    billboard.Size = UDim2.new(4, 0, 1, 0)
+    billboard.StudsOffset = Vector3.new(0, 3, 0)
+    billboard.AlwaysOnTop = true
+
+    -- Create TextLabel inside BillboardGui
+    local nameLabel = Instance.new("TextLabel")
+    nameLabel.Parent = billboard
+    nameLabel.Size = UDim2.new(1, 0, 1, 0)
+    nameLabel.BackgroundTransparency = 1
+    nameLabel.Text = player.Name
+    nameLabel.TextColor3 = Color3.fromRGB(0, 0, 255) -- White text
+    nameLabel.TextScaled = true
+    nameLabel.Font = Enum.Font.GothamBold
+end
+
+-- Apply effects when a new player joins
+game.Players.PlayerAdded:Connect(function(player)
+    player.CharacterAdded:Connect(function(character)
+        applyEffects(character, player)
+    end)
+end)
+
+-- Apply effects to existing players
+for _, player in pairs(game.Players:GetPlayers()) do
+    if player.Character then
+        applyEffects(player.Character, player)
+    end
+end
